@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sanath Kumar | Dinamica del veicolo e ingegneria del motorsport</title>
+<meta name="description" content="Portfolio di Sanath Kumar: progetti di dinamica del veicolo, simulazione e dati di gara. In cerca di uno stage in ingegneria del motorsport da marzo 2027.">
+<meta property="og:title" content="Sanath Kumar | Dinamica del veicolo e ingegneria del motorsport">
+<meta property="og:description" content="Portfolio di Sanath Kumar: progetti di dinamica del veicolo, simulazione e dati di gara. In cerca di uno stage in ingegneria del motorsport da marzo 2027.">
+<meta property="og:image" content="../assets/gtrig-chase.jpg">
+<meta name="theme-color" content="#0b0d11">
+<link rel="alternate" hreflang="en" href="../index.html"><link rel="alternate" hreflang="fr" href="../fr/index.html"><link rel="alternate" hreflang="de" href="../de/index.html"><link rel="alternate" hreflang="it" href="../it/index.html"><link rel="alternate" hreflang="es" href="../es/index.html">
+<style>
+:root{--bg:#0b0d11;--bg2:#11141a;--card:#151920;--line:#232936;--text:#e9ecf2;--mute:#98a2b3;
+--red:#e0342b;--amber:#f0a020;--green:#36b37e;--head:Bahnschrift,"DIN Alternate","Roboto Condensed","Segoe UI",system-ui,sans-serif;
+--body:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--body);-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;display:block}a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--head);line-height:1.12;margin:0;letter-spacing:.2px}
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(11,13,17,.86);backdrop-filter:blur(12px);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font:600 17px var(--head);text-decoration:none;margin-right:auto;white-space:nowrap}
+.mark{width:30px;height:30px;border-radius:7px;background:linear-gradient(135deg,var(--red),#8f1d17);display:grid;place-items:center;font:700 13px var(--head);letter-spacing:.5px}
+.links{display:flex;gap:22px}.links a{text-decoration:none;color:var(--mute);font-size:14.5px;transition:color .2s}.links a:hover{color:var(--text)}
+.langs{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:rgba(21,25,32,.7)}
+.langs a{font:600 12px var(--head);letter-spacing:.8px;text-decoration:none;color:var(--mute);padding:5px 9px;border-radius:999px}
+.langs a:hover{color:var(--text)}.langs a.on{background:var(--red);color:#fff}
+/* hero */
+.hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;padding:140px 0 150px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background-size:cover;background-position:center 40%;transform:scale(1.04)}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(11,13,17,.96) 0%,rgba(11,13,17,.78) 45%,rgba(11,13,17,.25) 100%),linear-gradient(0deg,var(--bg) 0%,rgba(11,13,17,0) 38%)}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.tag{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border:1px solid rgba(54,179,126,.4);border-radius:999px;background:rgba(54,179,126,.1);color:#bfe9d6;font-size:13.5px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(54,179,126,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(54,179,126,0)}100%{box-shadow:0 0 0 0 rgba(54,179,126,0)}}
+h1{font-size:clamp(38px,6.4vw,78px);font-weight:700;max-width:13ch;margin:22px 0 20px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--red)}
+.lead{max-width:60ch;color:#c9d0db;font-size:clamp(16px,1.5vw,18.5px)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border-radius:10px;border:1px solid var(--line);background:rgba(21,25,32,.75);text-decoration:none;font-weight:600;font-size:15px;transition:transform .15s,border-color .2s,background .2s}
+.btn:hover{transform:translateY(-2px);border-color:#3a4354}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}.btn.pri:hover{background:#f04439}
+.btn svg{width:17px;height:17px;flex:none}
+.trace{position:absolute;left:0;right:0;bottom:0;z-index:1;width:100%;height:120px;opacity:.55}
+.trace path{fill:none;stroke:var(--red);stroke-width:1.6;stroke-dasharray:2600;stroke-dashoffset:2600;animation:draw 3.2s .3s ease-out forwards}
+.trace path.b{stroke:var(--amber);opacity:.6;animation-delay:.7s}
+@keyframes draw{to{stroke-dashoffset:0}}
+/* stats */
+.stats{position:relative;z-index:3;margin-top:-84px;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.stat{background:var(--card);padding:24px 22px}
+.stat b{display:block;font:700 clamp(28px,3.4vw,40px)/1 var(--head);font-variant-numeric:tabular-nums}
+.stat:nth-child(1) b{color:var(--red)}.stat:nth-child(2) b{color:var(--amber)}.stat:nth-child(4) b{color:var(--green)}
+.stat span{display:block;margin-top:9px;color:var(--mute);font-size:13.5px;line-height:1.45}
+/* sections */
+section{padding:96px 0}section.alt{background:var(--bg2);border-block:1px solid var(--line)}
+.kick{display:flex;align-items:center;gap:12px;font:600 12.5px var(--head);letter-spacing:2.4px;text-transform:uppercase;color:var(--red)}
+.kick i{font-style:normal;color:var(--mute)}.kick::after{content:"";height:1px;width:56px;background:var(--red);opacity:.6}
+h2{font-size:clamp(28px,3.6vw,44px);margin:14px 0 14px;max-width:24ch;text-wrap:balance}
+.sub{color:var(--mute);max-width:66ch;font-size:17px;margin:0 0 38px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);border-color:#35405a;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.card h3{font-size:20px;margin-bottom:12px}.card p{margin:0 0 10px;color:#c3cad6;font-size:15.2px}.card p:last-child{margin-bottom:0}
+ul.tick{list-style:none;padding:0;margin:0}ul.tick li{position:relative;padding-left:22px;margin-bottom:9px;color:#c3cad6;font-size:15.2px}
+ul.tick li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;background:var(--red)}
+.g2{display:grid;grid-template-columns:1.15fr 1fr;gap:22px}.gcol{display:grid;gap:22px;align-content:start}
+.media{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000}
+.media video{width:100%;aspect-ratio:16/9;object-fit:cover}
+figure{margin:0}figcaption{color:var(--mute);font-size:13.5px;padding:10px 4px 0}
+.card.warn{border-left:3px solid var(--amber)}.card.ok{border-left:3px solid var(--green)}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.shots img{border-radius:12px;border:1px solid var(--line);aspect-ratio:16/9;object-fit:cover;width:100%;cursor:zoom-in;transition:transform .25s,border-color .2s}
+.shots img:hover{transform:scale(1.02);border-color:#4a566e}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{font:600 12px var(--head);letter-spacing:.6px;padding:5px 10px;border-radius:6px;background:#1c222d;border:1px solid var(--line);color:#b9c2d0}
+/* projects */
+.proj{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.proj .card{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.proj .body{padding:24px 26px 26px}
+.proj .top{aspect-ratio:16/8;background:#0d1016;border-bottom:1px solid var(--line);overflow:hidden}
+.proj .top img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;transition:transform .4s}.proj .card:hover .top img{transform:scale(1.04)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);height:100%;background:linear-gradient(135deg,#171c26,#0d1016)}
+.proj .top.n{aspect-ratio:auto}
+.nums div{padding:30px 18px;display:flex;flex-direction:column;justify-content:flex-start;border-right:1px solid var(--line)}.nums div:last-child{border:0}
+.nums b{font:700 clamp(22px,2.6vw,32px)/1 var(--head);color:var(--amber);font-variant-numeric:tabular-nums}.nums span{color:var(--mute);font-size:12.5px;line-height:1.4;margin-top:8px}
+.plink{display:inline-flex;gap:7px;align-items:center;margin-top:8px;color:var(--red);font-weight:600;text-decoration:none;font-size:15px}.plink:hover{text-decoration:underline}
+.mini{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:22px}
+.ptag{display:inline-block;font:600 11.5px var(--head);letter-spacing:1px;text-transform:uppercase;color:var(--amber);margin-bottom:10px}
+/* timeline */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.tl{position:relative;padding-left:26px;border-left:1px solid var(--line)}
+.tl .it{position:relative;padding-bottom:26px}.tl .it:last-child{padding-bottom:0}
+.tl .it::before{content:"";position:absolute;left:-32px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--red)}
+.tl h3{font-size:18px}.tl .w{color:var(--amber);font-size:13.5px;margin:4px 0 8px}.tl p{margin:0;color:#c3cad6;font-size:15px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+/* contact */
+.cta{position:relative;text-align:center;padding:64px 28px;border-radius:22px;border:1px solid var(--line);background:radial-gradient(900px 300px at 50% 0%,rgba(224,52,43,.22),transparent 70%),var(--card);overflow:hidden}
+.cta h2{margin-inline:auto;max-width:22ch}.cta .sub{margin-inline:auto}.cta .btns{justify-content:center;margin-top:8px}
+footer{padding:34px 0 48px;color:#6f7a8c;font-size:12.5px;line-height:1.6}
+footer .wrap{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap}footer p{margin:0;max-width:80ch}
+/* reveal + lightbox */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.js .rv.in{opacity:1;transform:none}
+.lb{position:fixed;inset:0;z-index:99;background:rgba(5,6,8,.93);display:none;place-items:center;padding:24px;cursor:zoom-out}.lb.on{display:grid}
+.lb img{max-width:100%;max-height:100%;border-radius:10px}
+@media (max-width:900px){.links{display:none}.g2,.proj,.mini,.cols,.g3{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.shots{grid-template-columns:1fr}
+section{padding:68px 0}.hero{min-height:auto;padding:120px 0 130px}.hero::before{background:linear-gradient(0deg,var(--bg) 0%,rgba(11,13,17,.82) 45%,rgba(11,13,17,.7) 100%)}.cols{gap:40px}}
+@media (max-width:480px){.brand span{display:none}.langs a{padding:5px 7px}.wrap{padding:0 18px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}.trace path{stroke-dashoffset:0}}
+</style>
+<script>
+document.documentElement.classList.add('js');
+addEventListener('DOMContentLoaded',function(){
+var n=document.querySelector('.nav');function s(){n.classList.toggle('solid',scrollY>30)}s();addEventListener('scroll',s,{passive:true});
+var els=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.08});els.forEach(function(x){io.observe(x)})}
+else els.forEach(function(x){x.classList.add('in')});
+setTimeout(function(){els.forEach(function(x){x.classList.add('in')})},2500);
+var lb=document.querySelector('.lb'),li=lb.querySelector('img');
+document.querySelectorAll('img[data-zoom]').forEach(function(i){i.addEventListener('click',function(){li.src=i.src;li.alt=i.alt;lb.classList.add('on')})});
+lb.addEventListener('click',function(){lb.classList.remove('on')});addEventListener('keydown',function(k){if(k.key==='Escape')lb.classList.remove('on')});
+});
+</script>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+<a class="brand" href="#top"><i class="mark">SK</i><span>Sanath Kumar</span></a>
+<nav class="links"><a href="#gtrig">GTRig</a><a href="#projects">Progetti</a><a href="#experience">Percorso</a><a href="#skills">Competenze</a><a href="#contact">Contatti</a></nav>
+<div class="langs" aria-label="Language"><a href="../index.html" hreflang="en" lang="en" title="English">EN</a><a href="../fr/index.html" hreflang="fr" lang="fr" title="Français">FR</a><a href="../de/index.html" hreflang="de" lang="de" title="Deutsch">DE</a><a href="../it/index.html" hreflang="it" lang="it" title="Italiano" class="on" aria-current="true">IT</a><a href="../es/index.html" hreflang="es" lang="es" title="Español">ES</a></div>
+</div></header>
+
+<div class="hero" id="top">
+<div class="hero-bg" style="background-image:url('../assets/gtrig-chase.jpg')"></div>
+<svg class="trace" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 92 L70 90 L130 40 L210 34 L250 78 L300 84 L360 30 L470 22 L500 70 L540 96 L600 60 L700 26 L790 20 L820 74 L870 88 L930 48 L1040 30 L1080 82 L1130 90 L1200 44"/><path class="b" d="M0 104 L120 104 L135 70 L205 70 L215 104 L350 104 L362 76 L462 76 L474 104 L690 104 L702 72 L782 72 L794 104 L920 104 L932 78 L1032 78 L1044 104 L1200 104"/></svg>
+<div class="wrap">
+<span class="tag"><i class="dot"></i>Cerco uno stage nel motorsport da marzo 2027</span>
+<h1>Dinamica del veicolo, simulazione e <em>dati di gara</em>.</h1>
+<p class="lead">Sono un ingegnere meccanico e studio Motorsport Engineering and Performance all&#x27;ESTACA di Laval, in Francia. Costruisco modelli di veicolo partendo dai principi fisici, li verifico con i dati e dico dove smettono di essere corretti.</p>
+<div class="btns">
+<a class="btn pri" href="#gtrig">Vedi il progetto principale<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
+<a class="btn" href="../cv/Sanath_Kumar_Ravikumar_CV_IT.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>Scarica il CV (PDF)</a>
+<a class="btn" href="https://www.linkedin.com/in/sanath-kumar-691747225" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 110 5 2.5 2.5 0 010-5zM3 9.75h4v11H3v-11zm6.5 0h3.8v1.6h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.87 2.5 4.87 5.9v5.45h-4v-4.83c0-1.15-.02-2.63-1.7-2.63-1.7 0-1.96 1.25-1.96 2.55v4.91h-4v-11z"/></svg>LinkedIn</a>
+</div>
+</div>
+</div>
+
+<div class="wrap"><div class="stats">
+<div class="stat"><b>2.000 Hz</b><span>frequenza del calcolo fisico, 15 gradi di libertà</span></div>
+<div class="stat"><b>2:09.3</b><span>giro di Spa del pilota di riferimento integrato</span></div>
+<div class="stat"><b>130</b><span>canali di telemetria a 100 Hz, esportati in MoTeC i2</span></div>
+<div class="stat"><b>0,12 s</b><span>perché NSGA-II esplori 4.880 assetti dentro il gioco</span></div>
+</div></div>
+
+<section id="gtrig"><div class="wrap">
+<div class="kick rv"><i>01</i>Progetto principale</div>
+<h2 class="rv">GTRig: una McLaren MP4/4 del 1988 a Spa sul mio motore fisico</h2>
+<p class="sub rv">Un simulatore di guida in cui ogni forza sull&#x27;auto viene da codice C++ scritto da me. Unreal Engine disegna soltanto l&#x27;immagine.</p>
+<div class="g2">
+<div class="gcol">
+<figure class="rv"><div class="media"><video src="../assets/gtrig-lap.mp4" poster="../assets/gtrig-chase.jpg" controls muted loop playsinline preload="metadata"></video></div><figcaption>Il pilota di riferimento dalla linea di partenza fino all&#x27;Eau Rouge.</figcaption></figure>
+<div class="card rv"><h3>Ottimizzazione dell&#x27;assetto guidata dai dati</h3><p>Ho simulato 4.000 giri con assetti e stili di guida diversi, addestrato piccole reti neurali a prevedere tempo sul giro, usura delle gomme e bilanciamento ad alta velocità, e usato NSGA-II per trovare gli assetti che mediano fra i tre obiettivi. Su piloti che le reti non hanno mai visto, l&#x27;errore sul tempo sul giro è di 0,08 s (valore efficace).</p></div>
+</div>
+<div class="gcol">
+<div class="card rv"><h3>Che cosa fa il modello</h3><ul class="tick"><li>Pneumatici con la Magic Formula di Pacejka: scorrimento combinato, lunghezza di rilassamento, temperatura, pressione e usura</li><li>Trasferimento di carico attraverso centri di rollio, molle e barre antirollio, con anti-dive e anti-squat</li><li>Mappa aerodinamica che dipende dall&#x27;altezza da terra, con ali regolabili e stallo del fondo</li><li>V6 turbo Honda RA168E, curva di coppia digitalizzata dall&#x27;articolo tecnico Honda del 1989</li><li>Spa costruita da dati LiDAR aperti, con altimetria e pendenza trasversale</li></ul></div>
+<div class="card ok rv"><h3>Come l&#x27;ho verificato</h3><ul class="tick"><li>Calcoli a mano nel programma di test: trasferimento di carico in skidpad entro il 2 %, in frenata entro lo 0,03 %</li><li>Velocità massima, frenata e accelerazione laterale dentro i valori riportati per il 1988</li><li>Lo stesso risultato a ogni esecuzione, dimostrato da un hash dello stato finale</li></ul></div>
+<div class="card warn rv"><h3>Che cosa non è ancora corretto</h3><p>I coefficienti degli pneumatici sono stime, perché non esistono dati misurati per le Goodyear del 1988. La mappa aerodinamica è semplificata e manca la cinematica delle sospensioni. Il passo successivo è adattare il modello di pneumatico a dati misurati.</p></div>
+</div>
+</div>
+<div class="shots">
+<figure class="rv"><img data-zoom loading="lazy" src="../assets/gtrig-cockpit.jpg" alt="Pannello tecnico: carico, scorrimento e temperatura per ruota"><figcaption>Pannello tecnico: carico, scorrimento e temperatura per ruota</figcaption></figure>
+<figure class="rv"><img data-zoom loading="lazy" src="../assets/gtrig-setup.jpg" alt="Garage degli assetti, calcolato dal modello fisico"><figcaption>Garage degli assetti, calcolato dal modello fisico</figcaption></figure>
+<figure class="rv"><img data-zoom loading="lazy" src="../assets/gtrig-optimiser.jpg" alt="Ottimizzatore: tempo sul giro contro usura e bilanciamento"><figcaption>Ottimizzatore: tempo sul giro contro usura e bilanciamento</figcaption></figure>
+</div>
+<div class="chips rv"><span class="chip">C++</span><span class="chip">Unreal Engine 5</span><span class="chip">Python</span><span class="chip">NSGA-II</span><span class="chip">MoTeC i2</span><span class="chip">Magic Formula</span></div>
+</div></section>
+
+<section id="projects" class="alt"><div class="wrap">
+<div class="kick rv"><i>02</i>Altri progetti</div>
+<h2 class="rv">Modelli, strumenti e dati di gara</h2>
+<div class="proj" style="margin-top:34px">
+<article class="card rv"><div class="top n"><div class="nums"><div><b>1:23.80</b><span>giro di Barcellona, contro 1:22.57 dell&#x27;articolo di riferimento</span></div><div><b>8,68 s</b><span>guadagnati a Silverstone ottimizzando la traiettoria</span></div><div><b>1,76 s</b><span>persi a Spa con il livello di ala di Barcellona</span></div></div></div><div class="body"><h3>Vehicle Dynamics for Motorsport (open source)</h3><p>Una serie di modelli costruiti uno alla volta e condivisi pubblicamente: modello di pneumatico, sospensione a quarto di veicolo, aerodinamica con polare di resistenza, traiettoria a curvatura minima e un simulatore di tempo sul giro quasi stazionario. Un flusso MATLAB esegue un piano degli esperimenti, adatta una superficie di risposta e ottimizza l&#x27;assetto.</p><p>Il simulatore arriva entro l&#x27;1,5 % del risultato pubblicato di controllo ottimo per la stessa auto e lo stesso circuito. Lungo il percorso ho trovato e corretto tre errori che producevano ciascuno risposte credibili ma sbagliate.</p>
+<a class="plink" href="https://lnkd.in/gMrfEbyp" target="_blank" rel="noopener">Vedi su GitHub &rarr;</a>
+<div class="chips"><span class="chip">Python</span><span class="chip">MATLAB</span><span class="chip">Lap-time simulation</span></div></div></article>
+<article class="card rv"><div class="top"><img data-zoom loading="lazy" src="../assets/pacejka-fy.jpg" alt="Modello di pneumatico Magic Formula adattato a dati di banco"></div><div class="body"><h3>Modello di pneumatico Magic Formula adattato a dati di banco</h3><p>Un modello MF 5.2 con i termini di pressione di MF 6.1, adattato ai minimi quadrati su dati di banco a nastro piano per uno pneumatico Hoosier da Formula Student. Copre scorrimento puro e combinato, momento di autoallineamento, carico, campanatura e pressione.</p><p>La forza laterale è riprodotta con R² 0,9986. La validazione tiene fuori ogni volta un intero livello di carico, pressione o campanatura. Il momento di autoallineamento in scorrimento combinato non supera la validazione, e la documentazione lo dice.</p>
+<div class="chips"><span class="chip">Python</span><span class="chip">SciPy</span><span class="chip">MF 5.2 / 6.1</span></div></div></article>
+<article class="card rv"><div class="top"><img data-zoom loading="lazy" src="../assets/f4-dashboard.jpg" alt="Dashboard di confronto giri in FIA F4"></div><div class="body"><h3>Dashboard di confronto giri in FIA F4</h3><p>Una dashboard che allinea due giri di Spa su una griglia di distanza comune e mostra distacco, guadagni per settore, velocità, acceleratore, freno e sterzo su un unico cursore, con un&#x27;auto fantasma su una mappa GPS e il video on-board sincronizzato.</p><p>Sui nostri dati l&#x27;assetto modificato era più veloce di 0,112 s: guadagno nel settore 1, in parte restituito nel settore 3. Realizzato con Mattéo Doré e Maïa Velio all&#x27;ESTACA.</p>
+<div class="chips"><span class="chip">MATLAB</span><span class="chip">FIA F4</span><span class="chip">Gruppo di tre</span></div></div></article>
+<article class="card rv"><div class="top n"><div class="nums"><div><b>1:40.2</b><span>obiettivo di qualifica fissato sull&#x27;auto di riferimento</span></div><div><b>70 giri</b><span>obiettivo di gara su 130 minuti</span></div><div><b>2 soste</b><span>piano dei pit stop ai minuti 40 e 85</span></div></div></div><div class="body"><h3>Pacchetto dati pre-gara: Le Mans Bugatti</h3><p>Un pacchetto dati da ingegnere di pista per una Porsche 992 GT3 Cup in una gara di 130 minuti, costruito in Power BI dai dati ufficiali di cronometraggio 2026: passo nei giri liberi, auto di riferimento, obiettivi di qualifica e di gara, piano delle soste.</p><p>Un esercizio per una squadra di esempio. Sono esclusi i giri neutralizzati e i giri di ingresso e uscita dai box.</p>
+<div class="chips"><span class="chip">Power BI</span><span class="chip">Porsche 992 GT3 Cup</span></div></div></article>
+</div>
+<div class="mini">
+<article class="card rv"><span class="ptag">Tesi industriale con Applus+ IDIADA · in corso</span><h3>Modelli di pneumatico per bassa aderenza e fuoristrada</h3><p>Una rete neurale con modelli informati dalla fisica per prevedere le forze dello pneumatico su superfici diverse. Il gruppo legge i file .tdx e .tir in Python e adatta modelli Magic Formula ai dati di prova IDIADA.</p></article>
+<article class="card rv"><span class="ptag">Tesi magistrale, 2024</span><h3>Modello di comfort a quarto di veicolo</h3><p>Un modello a due gradi di libertà in MATLAB e Simulink con un vincolo di contatto al suolo, usato per studiare molle e ammortizzatori contro il porpoising.</p></article>
+</div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+<div class="kick rv"><i>03</i>Percorso</div>
+<h2 class="rv">Esperienza e formazione</h2>
+<div class="cols" style="margin-top:34px">
+<div class="tl rv"><div class="it"><h3>Analisi dati in pista, FFSA Academy</h3><div class="w">Circuito Bugatti, Le Mans · con l&#x27;ESTACA</div><p>Un giorno e mezzo di test di Formula 4 accanto a ingegneri di ART Grand Prix e DAMS. Confronto dei giri in WinTAX: punti di frenata, tecnica in curva e applicazione dell&#x27;acceleratore, per aiutare i giovani piloti a trovare tempo.</p></div><div class="it"><h3>Ingegnere tirocinante, sviluppo prodotto</h3><div class="w">Axles India, fornitore automotive Tier 1 · 2025</div><p>Ho seguito prototipi di assale posteriore attraverso le prove di validazione fino all&#x27;approvazione tecnica per clienti OEM. Una modifica tardiva gestita con una richiesta di modifica formale e consegnata con due giorni di anticipo. Ho sviluppato in Python un modello di rilevamento difetti e uno strumento OCR per i disegni.</p></div><div class="it"><h3>Analista dei costi</h3><div class="w">Amruth Infra Advisory Services · dal 2023 al 2024</div><p>Controllo della spesa rispetto al budget, previsione dei costi a finire, analisi di scenario e di sensitività per le decisioni go/no-go.</p></div><div class="it"><h3>Sistema di recupero dell&#x27;energia (brevetto provvisorio)</h3><div class="w">2023</div><p>Progetto di laurea, 2023: un meccanismo derivato dalla frenata rigenerativa con un guadagno di efficienza del 35 %.</p></div></div>
+<div class="tl rv"><div class="it"><h3>Mastère Spécialisé, Motorsport Engineering and Performance</h3><div class="w">ESTACA, Laval, Francia · dal 2026 al 2027, in corso</div></div><div class="it"><h3>MSc Advanced Engineering Management</h3><div class="w">University of Birmingham, Regno Unito · 2024</div></div><div class="it"><h3>Laurea in ingegneria meccanica (BE)</h3><div class="w">Anna University, India · First Class · 2023</div></div><div class="it"><h3>Certificazione: Vehicle Dynamics in F1, Silver</h3><div class="w">Motorsport Engineer</div></div></div>
+</div>
+</div></section>
+
+<section id="skills" class="alt"><div class="wrap">
+<div class="kick rv"><i>04</i>Strumenti</div>
+<h2 class="rv">Competenze</h2>
+<div class="g3" style="margin-top:34px">
+<div class="card rv"><h3>Dinamica del veicolo e simulazione</h3><p>Modellazione dello pneumatico, trasferimento di carico, sospensioni, mappe aerodinamiche, simulazione del tempo sul giro, ottimizzazione dell&#x27;assetto, MATLAB e Simulink</p></div>
+<div class="card rv"><h3>Programmazione e dati</h3><p>C++, Python (NumPy, SciPy), MATLAB, analisi della telemetria in MoTeC i2 e WinTAX, Power BI, Git</p></div>
+<div class="card rv"><h3>Lingue</h3><p>Inglese (fluente), tamil (madrelingua), francese (base)</p></div>
+</div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+<div class="cta rv">
+<div class="kick" style="justify-content:center"><i>05</i>Contatti</div>
+<h2>Cerco uno stage in ingegneria del motorsport da marzo 2027</h2>
+<p class="sub">Dinamica del veicolo, simulazione o performance engineering. Vivo a Laval, in Francia, e sono disponibile a trasferirmi.</p>
+<div class="btns">
+<a class="btn pri" href="https://www.linkedin.com/in/sanath-kumar-691747225" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 110 5 2.5 2.5 0 010-5zM3 9.75h4v11H3v-11zm6.5 0h3.8v1.6h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.87 2.5 4.87 5.9v5.45h-4v-4.83c0-1.15-.02-2.63-1.7-2.63-1.7 0-1.96 1.25-1.96 2.55v4.91h-4v-11z"/></svg>Scrivimi su LinkedIn</a>
+<a class="btn" href="../cv/Sanath_Kumar_Ravikumar_CV_IT.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>Scarica il CV (PDF)</a>
+</div>
+</div>
+</div></section>
+
+<footer><div class="wrap"><p>&copy; 2026 Sanath Kumar Ravikumar</p><p>Modello dell&#x27;auto nelle immagini e nel video di GTRig: fan art della McLaren MP4/4 da Blend Swap (blend 85810), CC BY 3.0, modificato. I marchi degli sponsor appartengono ai rispettivi proprietari.</p></div></footer>
+<div class="lb" aria-hidden="true"><img alt=""></div>
+</body>
+</html>
