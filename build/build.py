@@ -17,6 +17,9 @@ ROOT = os.path.dirname(HERE)
 LINKEDIN = "https://www.linkedin.com/in/sanath-kumar-691747225"
 GITHUB = "https://lnkd.in/gMrfEbyp"
 PDF_NAME = "Sanath_Kumar_Ravikumar_CV_{}.pdf"
+# Visitor counter: the site code chosen at goatcounter.com (empty = no counter).
+GOATCOUNTER = "rsk-sys"
+COUNTER = ('<script data-goatcounter="https://%s.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>' % GOATCOUNTER) if GOATCOUNTER else ""
 
 missing = [(L["code"], k) for L in LANGS for k in EN if k not in L]
 extra = [(L["code"], k) for L in LANGS for k in L if k not in EN]
@@ -283,7 +286,7 @@ def site(L):
 
 <footer><div class="wrap"><p>&copy; 2026 Sanath Kumar Ravikumar</p><p>{t('foot_credit')}</p></div></footer>
 <div class="lb" aria-hidden="true"><img alt=""></div>
-</body>
+{COUNTER}</body>
 </html>
 """
 
