@@ -197,7 +197,7 @@ def site(L):
 <p class="lead">{t('lead')}</p>
 <div class="btns">
 <a class="btn pri" href="#gtrig">{t('btn_flag')}{IC_AR}</a>
-<a class="btn" href="{cv}" download>{IC_DL}{t('btn_cv')}</a>
+<a class="btn" href="{cv}" download data-goatcounter-click="cv-download-{c}" data-goatcounter-title="CV download ({c.upper()})">{IC_DL}{t('btn_cv')}</a>
 <a class="btn" href="{LINKEDIN}" target="_blank" rel="noopener">{IC_IN}LinkedIn</a>
 </div>
 </div>
@@ -279,7 +279,7 @@ def site(L):
 <p class="sub">{t('c_lead')}</p>
 <div class="btns">
 <a class="btn pri" href="{LINKEDIN}" target="_blank" rel="noopener">{IC_IN}{t('c_btn')}</a>
-<a class="btn" href="{cv}" download>{IC_DL}{t('btn_cv')}</a>
+<a class="btn" href="{cv}" download data-goatcounter-click="cv-download-{c}" data-goatcounter-title="CV download ({c.upper()})">{IC_DL}{t('btn_cv')}</a>
 </div>
 </div>
 </div></section>
